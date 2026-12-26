@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso denegado · Calculadora con Roles{% endblock %}
+
+{% block content %}
+<section class="status-panel">
+    <div class="status-card">
+        <p class="status-code">403</p>
+        <h1 class="status-title">Acceso restringido</h1>
+        <p class="status-description">
+            Esta sección requiere privilegios de <strong>Administrador</strong>. Tu cuenta actual solo tiene acceso a la Calculadora Básica.
+        </p>
+        <div class="status-actions">
+            <a href="{% url 'calculator:basic' %}" class="btn btn-primary" id="back-to-basic-btn">Ir a Calculadora Básica</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

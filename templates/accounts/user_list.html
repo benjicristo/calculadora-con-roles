@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Gestión de Usuarios · Calculadora con Roles{% endblock %}
+
+{% block content %}
+<section class="panel-layout">
+    <div class="panel-header">
+        <div>
+            <h1 class="page-title">Gestión de Usuarios</h1>
+            <p class="page-subtitle">Administra cuentas, estado de acceso y asignación de roles.</p>
+        </div>
+        <a href="{% url 'accounts:user_create' %}" class="btn btn-primary" id="new-user-btn">+ Nuevo usuario</a>
+    </div>
+
+    <div class="metrics-row">
+        <div class="metric-card">
+            <span class="metric-label">Total</span>
+            <strong class="metric-value">{{ total_users }}</strong>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Administradores</span>
+            <strong class="metric-value metric-accent">{{ admin_count }}</strong>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Usuarios normales</span>
+            <strong class="metric-value">{{ normal_count }}</strong>
+        </div>
+    </div>
+
+    <form method="get" class="filter-bar" id="user-filter-form">
+        <input
+            type="search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Buscar por usuario, nombre o correo..."
+            class="form-control filter-input"
+            aria-label="Buscar usuarios"
+        >
+        <select name="role" class="form-control filter-select" aria-label="Filtrar por rol">
+            <option value="">Todos los roles</option>
+            <option value="admin" {% if role_filter == 'admin' %}selected{% endif %}>Administrador</option>
+            <option value="normal" {% if role_filter == 'normal' %}selected{% endif %}>Usuario Normal</option>
+        </select>
+        <button type="submit" class="btn btn-secondary">Filtrar</button>
+        {% if query or role_filter %}
+        <a href="{% url 'accounts:user_list' %}" class="btn btn-ghost">Limpiar</a>
+        {% endif %}
+    </form>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th class="text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in users %}
+                    <tr>
+                        <td class="cell-strong">
+                            {{ item.username }}
+                            {% if item.pk == user.pk %}
+                            <span class="self-tag">Tú</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.get_full_name|default:"—" }}</td>
+                        <td class="cell-muted">{{ item.email|default:"—" }}</td>
+                        <td>
+                            {% if item.is_superuser %}
+                            <span class="role-badge role-super">Superusuario</span>
+                            {% elif item.role == 'admin' %}
+                            <span class="role-badge role-admin">Administrador</span>
+                            {% else %}
+                            <span class="role-badge role-normal">Normal</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.is_active %}
+                            <span class="status-pill is-active">Activo</span>
+                            {% else %}
+                            <span class="status-pill is-inactive">Inactivo</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-right">
+                            <div class="row-actions">
+                                {% if not item.is_superuser or user.is_superuser %}
+                                <a href="{% url 'accounts:user_edit' item.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+                                {% if item.pk != user.pk %}
+                                <a href="{% url 'accounts:user_delete' item.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+                                {% endif %}
+                                {% else %}
+                                <span class="cell-muted">Protegido</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-cell">No se encontraron usuarios con ese criterio.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

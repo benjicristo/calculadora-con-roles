@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · Calculadora con Roles{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="panel-header">
+        <div>
+            <h1 class="page-title">{{ page_title }}</h1>
+            <p class="page-subtitle">
+                {% if is_edit %}
+                Actualiza los datos y permisos de acceso del usuario.
+                {% else %}
+                Completa los datos para registrar una nueva cuenta en el sistema.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{% url 'accounts:user_list' %}" class="btn btn-ghost">← Volver</a>
+    </div>
+
+    <div class="form-card">
+        {% if form.non_field_errors %}
+        <div class="alert alert-error" role="alert">
+            {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" class="form-stack" id="user-form" novalidate>
+            {% csrf_token %}
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}" class="form-label">{{ form.username.label }}</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}" class="form-label">{{ form.first_name.label }}</label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}" class="form-label">{{ form.last_name.label }}</label>
+                    {{ form.last_name }}
+                    {% for error in form.last_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.role.id_for_label }}" class="form-label">{{ form.role.label }}</label>
+                    {{ form.role }}
+                    {% if is_edit and target_user.is_superuser %}
+                    <p class="field-help">Los superusuarios mantienen siempre el rol de Administrador.</p>
+                    {% endif %}
+                    {% for error in form.role.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="form-group form-group-checkbox">
+                    <label class="checkbox-label" for="{{ form.is_active.id_for_label }}">
+                        {{ form.is_active }}
+                        <span>{{ form.is_active.label }}</span>
+                    </label>
+                    {% for error in form.is_active.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                {% if is_edit %}
+                <div class="form-group form-group-full">
+                    <label for="{{ form.new_password.id_for_label }}" class="form-label">{{ form.new_password.label }}</label>
+                    {{ form.new_password }}
+                    <p class="field-help">{{ form.new_password.help_text }}</p>
+                    {% for error in form.new_password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+                {% else %}
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}" class="form-label">{{ form.password1.label }}</label>
+                    {{ form.password1 }}
+                    {% for error in form.password1.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}" class="form-label">{{ form.password2.label }}</label>
+                    {{ form.password2 }}
+                    {% for error in form.password2.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="user-form-submit">{{ submit_label }}</button>
+                <a href="{% url 'accounts:user_list' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

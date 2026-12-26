@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Calculadora Científica · Calculadora con Roles{% endblock %}
+
+{% block content %}
+<section class="calc-layout calc-layout-scientific">
+    <div class="calc-shell calc-shell-scientific" aria-label="Calculadora científica">
+        <div class="calc-header">
+            <div>
+                <h1 class="calc-title">Calculadora Científica</h1>
+                <p class="calc-subtitle">Trigonometría, logaritmos, potencias, raíces, factorial y constantes</p>
+            </div>
+            <div class="angle-toggle" role="group" aria-label="Unidad angular">
+                <button type="button" class="angle-btn is-active" data-angle="DEG" id="angle-deg">DEG</button>
+                <button type="button" class="angle-btn" data-angle="RAD" id="angle-rad">RAD</button>
+            </div>
+        </div>
+
+        <div class="calc-display" role="region" aria-live="polite">
+            <div class="display-meta">
+                <span id="sci-angle-indicator">DEG</span>
+                <span id="sci-ans-indicator">Ans: 0</span>
+            </div>
+            <div class="display-expression" id="sci-expression">0</div>
+            <div class="display-value" id="sci-result">0</div>
+        </div>
+
+        <div class="keypad keypad-scientific" id="sci-keypad">
+            <!-- Fila 1: Funciones trigonométricas y utilidades -->
+            <button type="button" class="key key-fn" data-insert="sin(">sin</button>
+            <button type="button" class="key key-fn" data-insert="cos(">cos</button>
+            <button type="button" class="key key-fn" data-insert="tan(">tan</button>
+            <button type="button" class="key key-fn" data-insert="asin(">sin⁻¹</button>
+            <button type="button" class="key key-fn" data-insert="acos(">cos⁻¹</button>
+            <button type="button" class="key key-fn" data-insert="atan(">tan⁻¹</button>
+
+            <!-- Fila 2: Logaritmos, potencias y raíces -->
+            <button type="button" class="key key-fn" data-insert="log(">log</button>
+            <button type="button" class="key key-fn" data-insert="ln(">ln</button>
+            <button type="button" class="key key-fn" data-insert="sqrt(">√</button>
+            <button type="button" class="key key-fn" data-insert="cbrt(">∛</button>
+            <button type="button" class="key key-fn" data-insert="^2">x²</button>
+            <button type="button" class="key key-fn" data-insert="^3">x³</button>
+
+            <!-- Fila 3: Constantes, paréntesis y control -->
+            <button type="button" class="key key-fn" data-insert="^">xʸ</button>
+            <button type="button" class="key key-fn" data-insert="10^(">10ˣ</button>
+            <button type="button" class="key key-fn" data-insert="e^(">eˣ</button>
+            <button type="button" class="key key-fn" data-insert="!">n!</button>
+            <button type="button" class="key key-fn" data-insert="π">π</button>
+            <button type="button" class="key key-fn" data-insert="e">e</button>
+
+            <!-- Fila 4 -->
+            <button type="button" class="key key-fn" data-insert="(">(</button>
+            <button type="button" class="key key-fn" data-insert=")">)</button>
+            <button type="button" class="key key-fn" data-insert="abs(">|x|</button>
+            <button type="button" class="key key-fn" data-insert="1/(">1/x</button>
+            <button type="button" class="key key-util" data-action="clear" id="sci-clear">C</button>
+            <button type="button" class="key key-util" data-action="backspace" aria-label="Borrar">⌫</button>
+
+            <!-- Fila 5 -->
+            <button type="button" class="key key-fn" data-insert="Ans">Ans</button>
+            <button type="button" class="key key-util" data-insert="%">%</button>
+            <button type="button" class="key key-num" data-insert="7">7</button>
+            <button type="button" class="key key-num" data-insert="8">8</button>
+            <button type="button" class="key key-num" data-insert="9">9</button>
+            <button type="button" class="key key-op" data-insert="÷" aria-label="Dividir">÷</button>
+
+            <!-- Fila 6 -->
+            <button type="button" class="key key-util" data-action="negate" aria-label="Cambiar signo">±</button>
+            <button type="button" class="key key-fn" data-insert=",">,</button>
+            <button type="button" class="key key-num" data-insert="4">4</button>
+            <button type="button" class="key key-num" data-insert="5">5</button>
+            <button type="button" class="key key-num" data-insert="6">6</button>
+            <button type="button" class="key key-op" data-insert="×" aria-label="Multiplicar">×</button>
+
+            <!-- Fila 7 -->
+            <button type="button" class="key key-num" data-insert="00">00</button>
+            <button type="button" class="key key-num" data-insert="0">0</button>
+            <button type="button" class="key key-num" data-insert="1">1</button>
+            <button type="button" class="key key-num" data-insert="2">2</button>
+            <button type="button" class="key key-num" data-insert="3">3</button>
+            <button type="button" class="key key-op" data-insert="−" aria-label="Restar">−</button>
+
+            <!-- Fila 8 -->
+            <button type="button" class="key key-num" data-insert=".">.</button>
+            <button type="button" class="key key-eq key-span-4" data-action="equals" id="sci-equals">=</button>
+            <button type="button" class="key key-op" data-insert="+" aria-label="Sumar">+</button>
+        </div>
+    </div>
+
+    <aside class="history-panel" aria-label="Historial científico">
+        <div class="history-header">
+            <h2 class="history-title">Historial</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="sci-clear-history">Limpiar</button>
+        </div>
+        <ul class="history-list" id="sci-history">
+            <li class="history-empty">Aún no hay operaciones registradas.</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/scientific_calculator.js' %}"></script>
+{% endblock %}

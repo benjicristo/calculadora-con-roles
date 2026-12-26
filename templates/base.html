@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora con Roles: aplicación web Django con calculadora básica, científica y gestión de usuarios RBAC.">
+    <title>{% block title %}Calculadora con Roles{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% if user.is_authenticated %}
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="{% url 'accounts:home' %}" class="brand" aria-label="Inicio Calculadora con Roles">
+                <span class="brand-mark" aria-hidden="true">÷×</span>
+                <span class="brand-text">CalcRoles</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navegación principal">
+                {% if user.is_admin_role %}
+                <a href="{% url 'calculator:scientific' %}" class="nav-link {% if request.resolver_match.url_name == 'scientific' %}is-active{% endif %}">Científica</a>
+                {% endif %}
+                <a href="{% url 'calculator:basic' %}" class="nav-link {% if request.resolver_match.url_name == 'basic' %}is-active{% endif %}">Básica</a>
+                {% if user.is_admin_role %}
+                <a href="{% url 'accounts:user_list' %}" class="nav-link {% if request.resolver_match.url_name in 'user_list,user_create,user_edit,user_delete' %}is-active{% endif %}">Usuarios</a>
+                <a href="{% url 'admin:index' %}" class="nav-link nav-link-subtle">Django Admin</a>
+                {% endif %}
+            </nav>
+
+            <div class="user-menu">
+                <div class="user-chip">
+                    <span class="user-name">{{ user.username }}</span>
+                    {% if user.is_superuser %}
+                    <span class="role-badge role-super">Super</span>
+                    {% elif user.role == 'admin' %}
+                    <span class="role-badge role-admin">Admin</span>
+                    {% else %}
+                    <span class="role-badge role-normal">Normal</span>
+                    {% endif %}
+                </div>
+                <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-ghost btn-sm" id="logout-btn">Salir</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="page-container">
+        {% if messages %}
+        <div class="messages-stack" role="status" aria-live="polite">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

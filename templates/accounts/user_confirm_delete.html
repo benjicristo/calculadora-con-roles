@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar usuario · Calculadora con Roles{% endblock %}
+
+{% block content %}
+<section class="status-panel">
+    <div class="status-card">
+        <p class="status-tag status-tag-danger">Confirmación</p>
+        <h1 class="status-title">¿Eliminar a "{{ target_user.username }}"?</h1>
+        <p class="status-description">
+            Esta acción eliminará permanentemente la cuenta con rol <strong>{{ target_user.get_role_display }}</strong> y no se puede deshacer.
+        </p>
+        <form method="post" class="status-actions" id="delete-user-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" id="confirm-delete-btn">Sí, eliminar</button>
+            <a href="{% url 'accounts:user_list' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

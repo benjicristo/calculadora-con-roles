@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión · Calculadora con Roles{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <span class="brand-mark brand-mark-lg" aria-hidden="true">÷×</span>
+            <h1 class="auth-title">Calculadora con Roles</h1>
+            <p class="auth-subtitle">Inicia sesión para acceder a tu espacio de cálculo según tu rol.</p>
+        </div>
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-error" role="alert">
+            {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'accounts:login' %}" class="form-stack" id="login-form" novalidate>
+            {% csrf_token %}
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}" class="form-label">{{ form.username.label }}</label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}" class="form-label">{{ form.password.label }}</label>
+                {{ form.password }}
+                {% for error in form.password.errors %}
+                <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Iniciar sesión</button>
+        </form>
+
+        <div class="auth-roles-info">
+            <div class="role-hint">
+                <span class="role-badge role-normal">Normal</span>
+                <span>Calculadora básica</span>
+            </div>
+            <div class="role-hint">
+                <span class="role-badge role-admin">Admin</span>
+                <span>Calculadora científica y gestión de usuarios</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

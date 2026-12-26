@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Calculadora Básica · Calculadora con Roles{% endblock %}
+
+{% block content %}
+<section class="calc-layout">
+    <div class="calc-shell calc-shell-basic" aria-label="Calculadora básica">
+        <div class="calc-header">
+            <div>
+                <h1 class="calc-title">Calculadora Básica</h1>
+                <p class="calc-subtitle">Suma, resta, multiplicación, división y porcentaje</p>
+            </div>
+            <span class="mode-pill">Estándar</span>
+        </div>
+
+        <div class="calc-display" role="region" aria-live="polite">
+            <div class="display-expression" id="basic-expression">&nbsp;</div>
+            <div class="display-value" id="basic-result">0</div>
+        </div>
+
+        <div class="keypad keypad-basic" id="basic-keypad">
+            <button type="button" class="key key-util" data-action="clear" id="btn-clear">C</button>
+            <button type="button" class="key key-util" data-action="backspace" aria-label="Borrar último dígito">⌫</button>
+            <button type="button" class="key key-util" data-action="percent" id="btn-percent">%</button>
+            <button type="button" class="key key-op" data-op="/" aria-label="Dividir">÷</button>
+
+            <button type="button" class="key key-num" data-digit="7">7</button>
+            <button type="button" class="key key-num" data-digit="8">8</button>
+            <button type="button" class="key key-num" data-digit="9">9</button>
+            <button type="button" class="key key-op" data-op="*" aria-label="Multiplicar">×</button>
+
+            <button type="button" class="key key-num" data-digit="4">4</button>
+            <button type="button" class="key key-num" data-digit="5">5</button>
+            <button type="button" class="key key-num" data-digit="6">6</button>
+            <button type="button" class="key key-op" data-op="-" aria-label="Restar">−</button>
+
+            <button type="button" class="key key-num" data-digit="1">1</button>
+            <button type="button" class="key key-num" data-digit="2">2</button>
+            <button type="button" class="key key-num" data-digit="3">3</button>
+            <button type="button" class="key key-op" data-op="+" aria-label="Sumar">+</button>
+
+            <button type="button" class="key key-num" data-action="negate" aria-label="Cambiar signo">±</button>
+            <button type="button" class="key key-num" data-digit="0">0</button>
+            <button type="button" class="key key-num" data-action="decimal">.</button>
+            <button type="button" class="key key-eq" data-action="equals" id="btn-equals">=</button>
+        </div>
+    </div>
+
+    <aside class="history-panel" aria-label="Historial de cálculos">
+        <div class="history-header">
+            <h2 class="history-title">Historial</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="basic-clear-history">Limpiar</button>
+        </div>
+        <ul class="history-list" id="basic-history">
+            <li class="history-empty">Aún no hay operaciones registradas.</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/basic_calculator.js' %}"></script>
+{% endblock %}
